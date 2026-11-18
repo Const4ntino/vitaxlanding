@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VITAX — Software inteligente, demos en vivo y webs a medida</title>
+  <meta name="description" content="GRUPO VITAX: sistemas de gestión listos, desarrollo de software a medida y páginas web de alta conversión. Prueba nuestros sistemas en vivo antes de invertir.">
+  <meta name="theme-color" content="#121212">
+  <meta property="og:title" content="VITAX — Software inteligente y webs a medida">
+  <meta property="og:description" content="Prueba nuestros sistemas en vivo antes de invertir. Software, plataformas web y desarrollo a medida.">
+  <meta property="og:image" content="images/imagenprincipal.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23ffffff'/%3E%3Cpath d='M9 10l7 13 7-13' fill='none' stroke='%23121212' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="preload" as="image" href="images/imagenprincipal.jpg">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- ============ SVG SPRITE ============ -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-logo" viewBox="0 0 24 24">
+      <rect x="1" y="1" width="22" height="22" rx="4" fill="currentColor" stroke="none"/>
+      <path d="M6.5 7l5.5 10 5.5-10" stroke="#121212" stroke-width="2.4"/>
+    </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-headset" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
+    <symbol id="i-file-check" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24">
+      <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/>
+      <path d="M9 8.6c0-.5.4-.9.9-.9h.5l1 2.2-.8.9a5.4 5.4 0 0 0 2.6 2.6l.9-.8 2.2 1v.5c0 .5-.4.9-.9.9A6.4 6.4 0 0 1 9 8.6z" fill="currentColor" stroke="none"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a class="brand" href="#inicio" aria-label="VITAX — inicio">
+        <svg class="icon brand__mark" aria-hidden="true"><use href="#i-logo"/></svg>
+        <span>VITAX</span>
+      </a>
+
+      <nav class="nav__links" aria-label="Principal">
+        <a href="#demos">Software &amp; Demos</a>
+        <a href="#servicios">Desarrollo a Medida</a>
+        <a href="#planes">Planes Web</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav__actions">
+        <a class="btn btn--primary btn--sm nav__cta" href="https://wa.me/51900000000" data-wa="Hola VITAX, quiero agendar una asesoría.">Agendar Asesoría</a>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu">
+      <nav class="container" aria-label="Móvil">
+        <a href="#demos">Software &amp; Demos</a>
+        <a href="#servicios">Desarrollo a Medida</a>
+        <a href="#planes">Planes Web</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn--primary btn--block" href="https://wa.me/51900000000" data-wa="Hola VITAX, quiero agendar una asesoría.">Agendar Asesoría</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero__media">
+        <img src="images/imagenprincipal.jpg" alt="Profesionales trabajando con una plataforma de software en una laptop" width="1279" height="854" fetchpriority="high">
+      </div>
+
+      <div class="container">
+        <div class="hero__content">
+          <p class="eyebrow">Demos en vivo disponibles</p>
+          <h1 class="hero__title" id="hero-title">
+            Transformamos tus operaciones con <strong>software inteligente</strong>, plataformas web y sistemas a medida.
+          </h1>
+          <p class="hero__lead">
+            Ahorra horas de trabajo manual, controla tu negocio en tiempo real y proyecta una imagen corporativa de alto nivel. Prueba nuestros sistemas en vivo antes de invertir.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" href="#demos">
+              Probar Demos en Vivo
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+            </a>
+            <a class="btn btn--outline btn--lg" href="https://wa.me/51900000000" data-wa="Hola VITAX, quiero cotizar un proyecto a medida.">
+              Cotizar Proyecto a Medida
+            </a>
+          </div>
+
+          <ul class="trust" aria-label="Garantías">
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-shield"/></svg>Arquitectura Cloud Segura</li>
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-headset"/></svg>Soporte Local Directo</li>
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-zap"/></svg>Despliegue Rápido</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DEMOS ============ -->
+    <section class="section" id="demos" aria-labelledby="demos-title">
+      <div class="container">
+        <div class="section__head" data-reveal>
+          <div>
+            <p class="eyebrow">Portafolio interactivo</p>
+            <h2 class="section__title" id="demos-title">Pruébalo antes de invertir. Nuestros sistemas, en vivo.</h2>
+          </div>
+          <p class="section__lead">Ingresa con las credenciales de prueba y explora cada módulo como si ya fuera tuyo. Sin registros ni compromisos.</p>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filtrar demos por categoría" data-reveal>
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">Todos <span class="filter__count"></span></button>
+          <button class="filter" type="button" data-filter="gestion" aria-pressed="false">Sistemas de Gestión <span class="filter__count"></span></button>
+          <button class="filter" type="button" data-filter="analitica" aria-pressed="false">Analítica &amp; IA <span class="filter__count"></span></button>
+          <button class="filter" type="button" data-filter="web" aria-pressed="false">Páginas Web <span class="filter__count"></span></button>
+        </div>
+        <p class="sr-only" aria-live="polite" id="demo-status"></p>
+
+        <div class="demo-grid" data-reveal>
+
+          <!-- Demo 1 · ERP -->
+          <article class="demo" data-category="gestion">
+            <div class="browser">
+              <div class="browser__bar" aria-hidden="true">
+                <span class="browser__dots"><i></i><i></i><i></i></span>
+                <span class="browser__url">demo.vitax.pe/contable</span>
+              </div>
+              <div class="browser__screen">
+                <svg class="mock" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Vista previa del sistema contable: panel con indicadores y tabla de comprobantes">
+                  <rect class="c-b" width="320" height="200"/>
+                  <rect class="c-o" width="64" height="200"/>
+                  <rect class="c-a" x="12" y="14" width="10" height="10" rx="2"/>
+                  <rect class="c-m" x="26" y="17" width="24" height="4" rx="1"/>
+                  <rect class="c-g" x="8" y="40" width="48" height="14" rx="2"/>
+                  <rect class="c-w" x="14" y="45" width="30" height="4" rx="1"/>
+                  <rect class="c-m" x="14" y="66" width="34" height="4" rx="1"/>
+                  <rect class="c-m" x="14" y="82" width="26" height="4" rx="1"/>
+                  <rect class="c-m" x="14" y="98" width="30" height="4" rx="1"/>
+                  <rect class="c-m" x="14" y="114" width="22" height="4" rx="1"/>
+                  <rect class="c-o" x="76" y="14" width="72" height="8" rx="1"/>
+                  <rect class="c-f" x="76" y="26" width="48" height="4" rx="1"/>
+                  <rect class="c-a" x="260" y="14" width="48" height="14" rx="2"/>
+                  <rect class="c-w" x="76" y="40" width="72" height="36" rx="2"/>
+                  <rect class="c-f" x="84" y="48" width="28" height="4" rx="1"/>
+                  <rect class="c-o" x="84" y="58" width="44" height="9" rx="1"/>
+                  <rect class="c-w" x="156" y="40" width="72" height="36" rx="2"/>
+                  <rect class="c-f" x="164" y="48" width="28" height="4" rx="1"/>
+                  <rect class="c-o" x="164" y="58" width="38" height="9" rx="1"/>
+                  <rect class="c-w" x="236" y="40" width="72" height="36" rx="2"/>
+                  <rect class="c-f" x="244" y="48" width="28" height="4" rx="1"/>
+                  <rect class="c-a" x="244" y="58" width="48" height="9" rx="1"/>
+                  <rect class="c-w" x="76" y="86" width="232" height="104" rx="2"/>
+                  <rect class="c-f" x="86" y="96" width="36" height="4" rx="1"/>
+                  <rect class="c-f" x="160" y="96" width="28" height="4" rx="1"/>
+                  <rect class="c-f" x="220" y="96" width="24" height="4" rx="1"/>
+                  <rect class="c-f" x="270" y="96" width="24" height="4" rx="1"/>
+                  <rect class="c-b" x="86" y="106" width="212" height="1"/>
+                  <rect class="c-m" x="86" y="116" width="56" height="4" rx="1"/>
+                  <rect class="c-s" x="160" y="116" width="34" height="4" rx="1"/>
+                  <rect class="c-o" x="220" y="116" width="30" height="4" rx="1"/>
+                  <rect class="c-al" x="270" y="113" width="28" height="10" rx="2"/>
+                  <rect class="c-b" x="86" y="128" width="212" height="1"/>
+                  <rect class="c-m" x="86" y="138" width="48" height="4" rx="1"/>
+                  <rect class="c-s" x="160" y="138" width="34" height="4" rx="1"/>
+                  <rect class="c-o" x="220" y="138" width="26" height="4" rx="1"/>
+                  <rect class="c-al" x="270" y="135" width="28" height="10" rx="2"/>
+                  <rect class="c-b" x="86" y="150" width="212" height="1"/>
+                  <rect class="c-m" x="86" y="160" width="60" height="4" rx="1"/>
+                  <rect class="c-s" x="160" y="160" width="34" height="4" rx="1"/>
+                  <rect class="c-o" x="220" y="160" width="32" height="4" rx="1"/>
+                  <rect class="c-s" x="270" y="157" width="28" height="10" rx="2"/>
+                  <rect class="c-b" x="86" y="172" width="212" height="1"/>
+                </svg>
+              </div>
+            </div>
+            <span class="tag">Sistema ERP / Gestión Contable</span>
+            <h3 class="demo__title">Sistema Contable y Gestión Empresarial</h3>
+            <p class="demo__desc">Control de caja, facturación y documentos sin errores.</p>
+            <div class="creds">
+              <div class="creds__row">
+                <span class="creds__label">Usuario</span>
+                <code class="creds__value">demo@vitax.pe</code>
+                <button class="copy-btn" type="button" data-copy="demo@vitax.pe" data-copy-label="Usuario" aria-label="Copiar usuario"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-copy"/></svg></button>
+              </div>
+              <div class="creds__row">
+                <span class="creds__label">Clave</span>
+                <code class="creds__value">123456</code>
+                <button class="copy-btn" type="button" data-copy="123456" data-copy-label="Clave" aria-label="Copiar clave"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-copy"/></svg></button>
+              </div>
+            </div>
+            <a class="btn btn--outline btn--block demo__cta" href="https://demo.vitax.pe/contable" target="_blank" rel="noopener">
+              Abrir Demo Interactiva <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            </a>
+          </article>
+
+          <!-- Demo 2 · POS -->
+          <article class="demo" data-category="gestion">
+            <div class="browser">
+              <div class="browser__bar" aria-hidden="true">
+                <span class="browser__dots"><i></i><i></i><i></i></span>
+                <span class="browser__url">demo.vitax.pe/ventas</span>
+              </div>
+              <div class="browser__screen">
+                <svg class="mock" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Vista previa del punto de venta: catálogo de productos y ticket de venta">
+                  <rect class="c-b" width="320" height="200"/>
+                  <rect class="c-o" width="320" height="26"/>
+                  <rect class="c-a" x="12" y="9" width="8" height="8" rx="2"/>
+                  <rect class="c-g" x="28" y="7" width="120" height="12" rx="2"/>
+                  <rect class="c-m" x="34" y="11" width="50" height="4" rx="1"/>
+                  <rect class="c-m" x="268" y="11" width="40" height="5" rx="1"/>
+                  <rect class="c-o" x="12" y="34" width="36" height="10" rx="2"/>
+                  <rect class="c-s" x="52" y="34" width="40" height="10" rx="2"/>
+                  <rect class="c-s" x="96" y="34" width="32" height="10" rx="2"/>
+                  <rect class="c-s" x="132" y="34" width="44" height="10" rx="2"/>
+                  <g>
+                    <rect class="c-w" x="12" y="52" width="60" height="56" rx="2"/><rect class="c-s" x="18" y="58" width="48" height="26" rx="2"/><rect class="c-m" x="18" y="90" width="30" height="4" rx="1"/><rect class="c-a" x="18" y="98" width="16" height="4" rx="1"/>
+                    <rect class="c-w" x="78" y="52" width="60" height="56" rx="2"/><rect class="c-s" x="84" y="58" width="48" height="26" rx="2"/><rect class="c-m" x="84" y="90" width="34" height="4" rx="1"/><rect class="c-a" x="84" y="98" width="16" height="4" rx="1"/>
+                    <rect class="c-w" x="144" y="52" width="60" height="56" rx="2"/><rect class="c-s" x="150" y="58" width="48" height="26" rx="2"/><rect class="c-m" x="150" y="90" width="26" height="4" rx="1"/><rect class="c-a" x="150" y="98" width="16" height="4" rx="1"/>
+                    <rect class="c-w" x="12" y="116" width="60" height="56" rx="2"/><rect class="c-s" x="18" y="122" width="48" height="26" rx="2"/><rect class="c-m" x="18" y="154" width="32" height="4" rx="1"/><rect class="c-a" x="18" y="162" width="16" height="4" rx="1"/>
+                    <rect class="c-w" x="78" y="116" width="60" height="56" rx="2"/><rect class="c-s" x="84" y="122" width="48" height="26" rx="2"/><rect class="c-m" x="84" y="154" width="28" height="4" rx="1"/><rect class="c-a" x="84" y="162" width="16" height="4" rx="1"/>
+                    <rect class="c-w" x="144" y="116" width="60" height="56" rx="2"/><rect class="c-s" x="150" y="122" width="48" height="26" rx="2"/><rect class="c-m" x="150" y="154" width="36" height="4" rx="1"/><rect class="c-a" x="150" y="162" width="16" height="4" rx="1"/>
+                  </g>
+                  <rect class="c-w" x="214" y="34" width="94" height="154" rx="2"/>
+                  <rect class="c-o" x="222" y="44" width="40" height="5" rx="1"/>
+                  <rect class="c-m" x="222" y="62" width="44" height="4" rx="1"/><rect class="c-o" x="284" y="62" width="16" height="4" rx="1"/>
+                  <rect class="c-m" x="222" y="78" width="38" height="4" rx="1"/><rect class="c-o" x="284" y="78" width="16" height="4" rx="1"/>
+                  <rect class="c-m" x="222" y="94" width="48" height="4" rx="1"/><rect class="c-o" x="284" y="94" width="16" height="4" rx="1"/>
+                  <rect class="c-m" x="222" y="110" width="30" height="4" rx="1"/><rect class="c-o" x="284" y="110" width="16" height="4" rx="1"/>
+                  <rect class="c-b" x="222" y="124" width="78" height="1"/>
+                  <rect class="c-f" x="222" y="136" width="24" height="4" rx="1"/><rect class="c-o" x="266" y="134" width="34" height="8" rx="1"/>
+                  <rect class="c-a" x="222" y="160" width="78" height="18" rx="2"/>
+                  <rect class="c-w" x="248" y="167" width="26" height="4" rx="1"/>
+                </svg>
+              </div>
+            </div>
+            <span class="tag">Punto de Venta / Inventarios</span>
+            <h3 class="demo__title">Ventas e Inventario en Tiempo Real</h3>
+            <p class="demo__desc">Cobra rápido, controla el stock por almacén y recibe alertas de reposición.</p>
+            <div class="creds">
+              <div class="creds__row">
+                <span class="creds__label">Usuario</span>
+                <code class="creds__value">demo@vitax.pe</code>
+                <button class="copy-btn" type="button" data-copy="demo@vitax.pe" data-copy-label="Usuario" aria-label="Copiar usuario"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-copy"/></svg></button>
+              </div>
+              <div class="creds__row">
+                <span class="creds__label">Clave</span>
+                <code class="creds__value">123456</code>
+                <button class="copy-btn" type="button" data-copy="123456" data-copy-label="Clave" aria-label="Copiar clave"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-copy"/></svg></button>
+              </div>
+            </div>
+            <a class="btn btn--outline btn--block demo__cta" href="https://demo.vitax.pe/ventas" target="_blank" rel="noopener">
+              Abrir Demo Interactiva <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            </a>
+          </article>
+
+          <!-- Demo 3 · Analytics -->
+          <article class="demo" data-category="analitica">
+            <div class="browser">
+              <div class="browser__bar" aria-hidden="true">
+                <span class="browser__dots"><i></i><i></i><i></i></span>
+                <span class="browser__url">demo.vitax.pe/analytics</span>
+              </div>
+              <div class="browser__screen">
+                <svg class="mock" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Vista previa del dashboard: indicadores, gráfico de barras y gráfico circular">
+                  <rect class="c-o" width="320" height="200"/>
+                  <rect class="c-w" x="16" y="14" width="80" height="7" rx="1"/>
+                  <rect class="c-m" x="16" y="26" width="52" height="4" rx="1"/>
+                  <rect class="c-g" x="252" y="12" width="52" height="14" rx="2"/>
+                  <rect class="c-g" x="16" y="40" width="68" height="40" rx="2"/><rect class="c-f" x="24" y="48" width="28" height="4" rx="1"/><rect class="c-w" x="24" y="58" width="40" height="9" rx="1"/><rect class="c-a" x="24" y="71" width="20" height="3" rx="1"/>
+                  <rect class="c-g" x="90" y="40" width="68" height="40" rx="2"/><rect class="c-f" x="98" y="48" width="28" height="4" rx="1"/><rect class="c-w" x="98" y="58" width="34" height="9" rx="1"/><rect class="c-a" x="98" y="71" width="14" height="3" rx="1"/>
+                  <rect class="c-g" x="164" y="40" width="68" height="40" rx="2"/><rect class="c-f" x="172" y="48" width="28" height="4" rx="1"/><rect class="c-w" x="172" y="58" width="44" height="9" rx="1"/><rect class="c-a" x="172" y="71" width="24" height="3" rx="1"/>
+                  <rect class="c-g" x="238" y="40" width="66" height="40" rx="2"/><rect class="c-f" x="246" y="48" width="28" height="4" rx="1"/><rect class="c-w" x="246" y="58" width="30" height="9" rx="1"/><rect class="c-m" x="246" y="71" width="18" height="3" rx="1"/>
+                  <rect class="c-g" x="16" y="88" width="184" height="100" rx="2"/>
+                  <path class="st-m" d="M26 116h164M26 136h164M26 156h164M26 176h164"/>
+                  <rect class="c-m" x="30" y="142" width="10" height="34" rx="1"/>
+                  <rect class="c-m" x="48" y="130" width="10" height="46" rx="1"/>
+                  <rect class="c-m" x="66" y="148" width="10" height="28" rx="1"/>
+                  <rect class="c-m" x="84" y="122" width="10" height="54" rx="1"/>
+                  <rect class="c-m" x="102" y="134" width="10" height="42" rx="1"/>
+                  <rect class="c-m" x="120" y="116" width="10" height="60" rx="1"/>
+                  <rect class="c-m" x="138" y="126" width="10" height="50" rx="1"/>
+                  <rect class="c-a" x="156" y="106" width="10" height="70" rx="1"/>
+                  <rect class="c-m" x="174" y="120" width="10" height="56" rx="1"/>
+                  <rect class="c-g" x="206" y="88" width="98" height="100" rx="2"/>
+                  <circle class="st-ring" cx="255" cy="128" r="22"/>
+                  <circle class="st-arc" cx="255" cy="128" r="22" stroke-dasharray="90 139" transform="rotate(-90 255 128)"/>
+                  <rect class="c-a" x="222" y="164" width="8" height="4" rx="1"/><rect class="c-f" x="234" y="164" width="40" height="4" rx="1"/>
+                  <rect class="c-m" x="222" y="174" width="8" height="4" rx="1"/><rect class="c-f" x="234" y="174" width="30" height="4" rx="1"/>
+                </svg>
+              </div>
+            </div>
+            <span class="tag">Business Intelligence</span>
+            <h3 class="demo__title">Dashboard de Analítica Comercial</h3>
+            <p class="demo__desc">Ventas, márgenes y metas actualizados al minuto en un solo panel.</p>
+            <div class="creds">
+              <div class="creds__row">
+                <span class="creds__label">Usuario</span>
+                <code class="creds__value">demo@vitax.pe</code>
+                <button class="copy-btn" type="button" data-copy="demo@vitax.pe" data-copy-label="Usuario" aria-label="Copiar usuario"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-copy"/></svg></button>
+              </div>
+              <div class="creds__row">
+                <span class="creds__label">Clave</span>
+                <code class="creds__value">123456</code>
+                <button class="copy-btn" type="button" data-copy="123456" data-copy-label="Clave" aria-label="Copiar clave"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-copy"/></svg></button>
+              </div>
+            </div>
+            <a class="btn btn--outline btn--block demo__cta" href="https://demo.vitax.pe/analytics" target="_blank" rel="noopener">
+              Abrir Demo Interactiva <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            </a>
+          </article>
+
+          <!-- Demo 4 · IA -->
+          <article class="demo" data-category="analitica">
+            <div class="browser">
+              <div class="browser__bar" aria-hidden="true">
+                <span class="browser__dots"><i></i><i></i><i></i></span>
+                <span class="browser__url">demo.vitax.pe/asistente-ia</span>
+              </div>
+              <div class="browser__screen">
+                <svg class="mock" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Vista previa del asistente de IA: conversación con un cliente">
+                  <rect class="c-b" width="320" height="200"/>
+                  <rect class="c-w" width="84" height="200"/>
+                  <rect class="c-s" x="84" width="1" height="200"/>
+                  <rect class="c-o" x="10" y="12" width="64" height="14" rx="2"/>
+                  <rect class="c-b" x="6" y="36" width="72" height="14" rx="2"/>
+                  <rect class="c-m" x="12" y="41" width="50" height="4" rx="1"/>
+                  <rect class="c-s" x="12" y="59" width="58" height="4" rx="1"/>
+                  <rect class="c-s" x="12" y="75" width="44" height="4" rx="1"/>
+                  <rect class="c-s" x="12" y="91" width="54" height="4" rx="1"/>
+                  <rect class="c-s" x="12" y="107" width="38" height="4" rx="1"/>
+                  <rect class="c-o" x="100" y="14" width="90" height="6" rx="1"/>
+                  <rect class="c-f" x="256" y="15" width="34" height="4" rx="1"/>
+                  <circle class="c-a" cx="299" cy="17" r="3"/>
+                  <rect class="c-a" x="100" y="36" width="14" height="14" rx="3"/>
+                  <rect class="c-w" x="120" y="36" width="140" height="30" rx="3"/>
+                  <rect class="c-m" x="128" y="44" width="110" height="4" rx="1"/>
+                  <rect class="c-m" x="128" y="54" width="80" height="4" rx="1"/>
+                  <rect class="c-o" x="200" y="76" width="108" height="20" rx="3"/>
+                  <rect class="c-f" x="210" y="84" width="80" height="4" rx="1"/>
+                  <rect class="c-a" x="100" y="106" width="14" height="14" rx="3"/>
+                  <rect class="c-w" x="120" y="106" width="170" height="44" rx="3"/>
+                  <rect class="c-m" x="128" y="114" width="140" height="4" rx="1"/>
+                  <rect class="c-m" x="128" y="124" width="150" height="4" rx="1"/>
+                  <rect class="c-m" x="128" y="134" width="96" height="4" rx="1"/>
+                  <rect class="c-al" x="120" y="158" width="50" height="12" rx="2"/>
+                  <rect class="c-al" x="176" y="158" width="60" height="12" rx="2"/>
+                  <rect class="c-w" x="100" y="176" width="208" height="16" rx="3"/>
+                  <rect class="c-s" x="108" y="182" width="80" height="4" rx="1"/>
+                  <rect class="c-a" x="290" y="179" width="12" height="10" rx="2"/>
+                </svg>
+              </div>
+            </div>
+            <span class="tag">Inteligencia Artificial</span>
+            <h3 class="demo__title">Asistente IA para Atención al Cliente</h3>
+            <p class="demo__desc">Responde consultas frecuentes 24/7 y deriva los casos complejos a tu equipo.</p>
+            <div class="creds">
+              <div class="creds__row">
+                <span class="creds__label">Usuario</span>
+                <code class="creds__value">demo@vitax.pe</code>
+                <button class="copy-btn" type="button" data-copy="demo@vitax.pe" data-copy-label="Usuario" aria-label="Copiar usuario"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-copy"/></svg></button>
+              </div>
+              <div class="creds__row">
+                <span class="creds__label">Clave</span>
+                <code class="creds__value">123456</code>
+                <button class="copy-btn" type="button" data-copy="123456" data-copy-label="Clave" aria-label="Copiar clave"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-copy"/></svg></button>
+              </div>
+            </div>
+            <a class="btn btn--outline btn--block demo__cta" href="https://demo.vitax.pe/asistente-ia" target="_blank" rel="noopener">
+              Abrir Demo Interactiva <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            </a>
+          </article>
+
+          <!-- Demo 5 · Landing -->
+          <article class="demo" data-category="web">
+            <div class="browser">
+              <div class="browser__bar" aria-hidden="true">
+                <span class="browser__dots"><i></i><i></i><i></i></span>
+                <span class="browser__url">demo.vitax.pe/landing</span>
+              </div>
+              <div class="browser__screen">
+                <svg class="mock" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Vista previa de una landing page para restaurante">
+                  <rect class="c-w" width="320" height="200"/>
+                  <rect class="c-o" x="16" y="14" width="32" height="8" rx="1"/>
+                  <rect class="c-s" x="150" y="16" width="22" height="4" rx="1"/>
+                  <rect class="c-s" x="180" y="16" width="22" height="4" rx="1"/>
+                  <rect class="c-s" x="210" y="16" width="22" height="4" rx="1"/>
+                  <rect class="c-s" x="240" y="16" width="22" height="4" rx="1"/>
+                  <rect class="c-o" x="272" y="11" width="36" height="14" rx="2"/>
+                  <rect class="c-o" x="16" y="44" width="128" height="12" rx="1"/>
+                  <rect class="c-o" x="16" y="60" width="104" height="12" rx="1"/>
+                  <rect class="c-f" x="16" y="80" width="120" height="4" rx="1"/>
+                  <rect class="c-f" x="16" y="88" width="96" height="4" rx="1"/>
+                  <rect class="c-a" x="16" y="102" width="54" height="16" rx="2"/>
+                  <rect class="c-b" x="76" y="102" width="46" height="16" rx="2"/>
+                  <rect class="c-s" x="164" y="36" width="140" height="92" rx="3"/>
+                  <circle class="c-b" cx="234" cy="82" r="30"/>
+                  <circle class="c-w" cx="234" cy="82" r="20"/>
+                  <circle class="c-a" cx="242" cy="76" r="5"/>
+                  <circle class="c-m" cx="228" cy="88" r="4"/>
+                  <rect class="c-b" x="16" y="140" width="90" height="48" rx="2"/><rect class="c-o" x="24" y="148" width="12" height="12" rx="2"/><rect class="c-m" x="24" y="166" width="56" height="4" rx="1"/><rect class="c-s" x="24" y="174" width="40" height="4" rx="1"/>
+                  <rect class="c-b" x="115" y="140" width="90" height="48" rx="2"/><rect class="c-o" x="123" y="148" width="12" height="12" rx="2"/><rect class="c-m" x="123" y="166" width="50" height="4" rx="1"/><rect class="c-s" x="123" y="174" width="44" height="4" rx="1"/>
+                  <rect class="c-b" x="214" y="140" width="90" height="48" rx="2"/><rect class="c-o" x="222" y="148" width="12" height="12" rx="2"/><rect class="c-m" x="222" y="166" width="58" height="4" rx="1"/><rect class="c-s" x="222" y="174" width="36" height="4" rx="1"/>
+                </svg>
+              </div>
+            </div>
+            <span class="tag">Landing Page</span>
+            <h3 class="demo__title">Landing Page para Restaurante</h3>
+            <p class="demo__desc">Carta digital, reservas por WhatsApp y ubicación en un solo scroll.</p>
+            <div class="creds creds--public">
+              <div class="creds__row">
+                <span class="creds__label">Acceso</span>
+                <code class="creds__value">Público · sin credenciales</code>
+              </div>
+              <div class="creds__row">
+                <span class="creds__label">Tipo</span>
+                <code class="creds__value">One-Page responsive</code>
+              </div>
+            </div>
+            <a class="btn btn--outline btn--block demo__cta" href="https://demo.vitax.pe/landing" target="_blank" rel="noopener">
+              Abrir Demo Interactiva <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            </a>
+          </article>
+
+          <!-- Demo 6 · Web corporativa + CMS -->
+          <article class="demo" data-category="web">
+            <div class="browser">
+              <div class="browser__bar" aria-hidden="true">
+                <span class="browser__dots"><i></i><i></i><i></i></span>
+                <span class="browser__url">demo.vitax.pe/corporativa/admin</span>
+              </div>
+              <div class="browser__screen">
+                <svg class="mock" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Vista previa del panel autoadministrable con editor y vista en vivo de la web">
+                  <rect class="c-b" width="320" height="200"/>
+                  <rect class="c-o" width="320" height="22"/>
+                  <rect class="c-w" x="12" y="8" width="30" height="6" rx="1"/>
+                  <rect class="c-m" x="120" y="9" width="30" height="4" rx="1"/>
+                  <rect class="c-w" x="158" y="9" width="30" height="4" rx="1"/>
+                  <rect class="c-a" x="262" y="5" width="46" height="12" rx="2"/>
+                  <rect class="c-w" x="12" y="32" width="110" height="158" rx="2"/>
+                  <rect class="c-f" x="20" y="42" width="40" height="4" rx="1"/>
+                  <rect class="c-b" x="20" y="50" width="94" height="14" rx="2"/>
+                  <rect class="c-m" x="26" y="55" width="60" height="4" rx="1"/>
+                  <rect class="c-f" x="20" y="72" width="36" height="4" rx="1"/>
+                  <rect class="c-b" x="20" y="80" width="94" height="38" rx="2"/>
+                  <rect class="c-s" x="26" y="86" width="80" height="4" rx="1"/>
+                  <rect class="c-s" x="26" y="94" width="70" height="4" rx="1"/>
+                  <rect class="c-s" x="26" y="102" width="76" height="4" rx="1"/>
+                  <rect class="c-f" x="20" y="126" width="30" height="4" rx="1"/>
+                  <rect class="c-b" x="20" y="134" width="94" height="34" rx="2"/>
+                  <rect class="c-s" x="60" y="144" width="14" height="12" rx="2"/>
+                  <rect class="c-a" x="20" y="176" width="18" height="8" rx="4"/>
+                  <rect class="c-m" x="44" y="178" width="40" height="4" rx="1"/>
+                  <rect class="c-w" x="132" y="32" width="176" height="158" rx="2"/>
+                  <rect class="c-o" x="132" y="32" width="176" height="66"/>
+                  <rect class="c-w" x="144" y="50" width="110" height="8" rx="1"/>
+                  <rect class="c-w" x="144" y="62" width="80" height="8" rx="1"/>
+                  <rect class="c-m" x="144" y="76" width="90" height="4" rx="1"/>
+                  <rect class="c-a" x="144" y="84" width="36" height="8" rx="1"/>
+                  <rect class="st-dash" x="139" y="45" width="122" height="30" rx="2"/>
+                  <rect class="c-o" x="144" y="108" width="60" height="6" rx="1"/>
+                  <rect class="c-b" x="144" y="122" width="48" height="56" rx="2"/><rect class="c-m" x="150" y="162" width="30" height="4" rx="1"/>
+                  <rect class="c-b" x="198" y="122" width="48" height="56" rx="2"/><rect class="c-m" x="204" y="162" width="26" height="4" rx="1"/>
+                  <rect class="c-b" x="252" y="122" width="48" height="56" rx="2"/><rect class="c-m" x="258" y="162" width="32" height="4" rx="1"/>
+                </svg>
+              </div>
+            </div>
+            <span class="tag">Web Corporativa + CMS</span>
+            <h3 class="demo__title">Web Corporativa Autoadministrable</h3>
+            <p class="demo__desc">Edita servicios, noticias y portafolio desde un panel, sin tocar código.</p>
+            <div class="creds">
+              <div class="creds__row">
+                <span class="creds__label">Usuario</span>
+                <code class="creds__value">demo@vitax.pe</code>
+                <button class="copy-btn" type="button" data-copy="demo@vitax.pe" data-copy-label="Usuario" aria-label="Copiar usuario"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-copy"/></svg></button>
+              </div>
+              <div class="creds__row">
+                <span class="creds__label">Clave</span>
+                <code class="creds__value">123456</code>
+                <button class="copy-btn" type="button" data-copy="123456" data-copy-label="Clave" aria-label="Copiar clave"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-copy"/></svg></button>
+              </div>
+            </div>
+            <a class="btn btn--outline btn--block demo__cta" href="https://demo.vitax.pe/corporativa/admin" target="_blank" rel="noopener">
+              Abrir Demo Interactiva <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            </a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LÍNEAS DE NEGOCIO ============ -->
+    <section class="section section--tight-top" id="servicios" aria-labelledby="servicios-title">
+      <div class="container">
+        <div class="section__head" data-reveal>
+          <div>
+            <p class="eyebrow">Líneas de negocio</p>
+            <h2 class="section__title" id="servicios-title">Software listo, desarrollo a medida y webs que venden.</h2>
+          </div>
+          <p class="section__lead">Tres caminos con un mismo objetivo: que cada sol invertido vuelva convertido en tiempo ahorrado, control y clientes.</p>
+        </div>
+
+        <div class="services">
+          <article class="service" data-reveal style="--d:0">
+            <span class="service__num">01</span>
+            <svg class="icon icon--lg" aria-hidden="true"><use href="#i-package"/></svg>
+            <h3 class="service__title">Sistemas de Software Listos</h3>
+            <p class="service__kicker">SaaS / Licencias</p>
+            <p class="service__text">Implementación en días, no en meses. Sistemas probados para gestión administrativa, ventas, inventarios y control operativo.</p>
+            <ul class="chips" aria-label="Incluye">
+              <li>Administración</li><li>Ventas</li><li>Inventarios</li><li>Operaciones</li>
+            </ul>
+            <a class="link" href="#demos">Ver catálogo de sistemas <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </article>
+
+          <article class="service" data-reveal style="--d:1">
+            <span class="service__num">02</span>
+            <svg class="icon icon--lg" aria-hidden="true"><use href="#i-code"/></svg>
+            <h3 class="service__title">Desarrollo de Software a Medida</h3>
+            <p class="service__kicker">Tú eres dueño de la solución</p>
+            <p class="service__text">Soluciones construidas exactamente alrededor del flujo de tu empresa: ERP, CRM, apps móviles, integraciones API o automatización IoT.</p>
+            <ul class="chips" aria-label="Incluye">
+              <li>ERP</li><li>CRM</li><li>Apps móviles</li><li>API</li><li>IoT</li>
+            </ul>
+            <a class="link" href="https://wa.me/51900000000" data-wa="Hola VITAX, quiero solicitar un levantamiento técnico para un desarrollo a medida.">Solicitar levantamiento técnico <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </article>
+
+          <article class="service" data-reveal style="--d:2">
+            <span class="service__num">03</span>
+            <svg class="icon icon--lg" aria-hidden="true"><use href="#i-globe"/></svg>
+            <h3 class="service__title">Páginas Web y Landing Pages</h3>
+            <p class="service__kicker">De alta conversión</p>
+            <p class="service__text">Sitios ultrarrápidos, optimizados para Google (SEO) y diseñados para convertir visitantes en clientes reales desde el primer día.</p>
+            <ul class="chips" aria-label="Incluye">
+              <li>SEO</li><li>Responsive</li><li>WhatsApp</li><li>Analytics</li>
+            </ul>
+            <a class="link" href="#planes">Ver planes abajo <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PLANES ============ -->
+    <section class="section" id="planes" aria-labelledby="planes-title">
+      <div class="container">
+        <div class="section__head section__head--center" data-reveal>
+          <p class="eyebrow">Planes web · Pago único</p>
+          <h2 class="section__title" id="planes-title">Inversión clara, sin mensualidades ocultas.</h2>
+          <p class="section__lead">Precios calibrados al mercado peruano y latinoamericano. Eliges, aprobamos el alcance y empezamos.</p>
+        </div>
+
+        <div class="plans">
+          <!-- Básico -->
+          <article class="plan" data-reveal style="--d:0">
+            <header class="plan__header">
+              <div>
+                <h3 class="plan__name">Plan Básico</h3>
+                <p class="plan__type">Landing Page</p>
+              </div>
+            </header>
+            <div class="plan__price">
+              <p><span class="plan__currency">S/</span> <span class="plan__amount">490</span></p>
+              <p class="plan__meta">Pago único · ~$130 USD</p>
+            </div>
+            <p class="plan__ideal">Campañas publicitarias, lanzamiento de productos o servicios puntuales.</p>
+            <div class="plan__spec"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg><div><span class="plan__label">Estructura</span><p>1 página de aterrizaje (One-Page) de alto impacto.</p></div></div>
+            <div class="plan__spec"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg><div><span class="plan__label">Diseño UI/UX</span><p>Minimalista, moderno y 100% adaptable a celulares (Responsive).</p></div></div>
+            <div class="plan__spec"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg><div><span class="plan__label">Conversión y contacto</span><p>Botón flotante de WhatsApp + formulario directo a correo.</p></div></div>
+            <div class="plan__spec"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg><div><span class="plan__label">Velocidad y SEO</span><p>Certificado SSL gratis + optimización básica de carga.</p></div></div>
+            <div class="plan__spec plan__spec--muted"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-plus"/></svg><div><span class="plan__label">Infraestructura</span><p>Opcional: Hosting + Dominio (.com / .pe) por S/ 180/año.</p></div></div>
+            <p class="plan__delivery"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-clock"/></svg>Entrega en <strong>3 a 5 días hábiles</strong></p>
+            <div class="plan__action">
+              <a class="btn btn--outline btn--block" href="https://wa.me/51900000000" data-wa="Hola VITAX, quiero elegir el Plan Básico (Landing Page - S/ 490).">Elegir Plan Básico</a>
+            </div>
+          </article>
+
+          <!-- Medio -->
+          <article class="plan plan--featured" data-reveal style="--d:1">
+            <header class="plan__header">
+              <div>
+                <h3 class="plan__name">Plan Medio</h3>
+                <p class="plan__type">Web Corporativa</p>
+              </div>
+              <span class="badge">Recomendado</span>
+            </header>
+            <div class="plan__price">
+              <p><span class="plan__currency">S/</span> <span class="plan__amount">950</span></p>
+              <p class="plan__meta">Pago único · ~$250 USD</p>
+            </div>
+            <p class="plan__ideal">Empresas y marcas que buscan autoridad, confianza y captación constante.</p>
+            <div class="plan__spec"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg><div><span class="plan__label">Estructura</span><p>Hasta <strong>5 secciones/páginas</strong>: Inicio, Nosotros, Servicios, Portafolio y Contacto.</p></div></div>
+            <div class="plan__spec"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg><div><span class="plan__label">Diseño UI/UX</span><p>Diseño personalizado alineado a la identidad visual de tu marca.</p></div></div>
+            <div class="plan__spec"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg><div><span class="plan__label">Conversión y contacto</span><p>WhatsApp + formularios segmentados + Google Maps y redes sociales.</p></div></div>
+            <div class="plan__spec"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg><div><span class="plan__label">Velocidad y SEO</span><p>SSL + SEO técnico inicial + registro en Google Search Console.</p></div></div>
+            <div class="plan__spec"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg><div><span class="plan__label">Infraestructura</span><p><strong>Incluye Dominio (.com) + Hosting SSD por 1 año.</strong></p></div></div>
+            <p class="plan__delivery"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-clock"/></svg>Entrega en <strong>7 a 10 días hábiles</strong></p>
+            <div class="plan__action">
+              <a class="btn btn--primary btn--block" href="https://wa.me/51900000000" data-wa="Hola VITAX, quiero elegir el Plan Medio (Web Corporativa - S/ 950).">Elegir Plan Medio</a>
+            </div>
+          </article>
+
+          <!-- Pro -->
+          <article class="plan" data-reveal style="--d:2">
+            <header class="plan__header">
+              <div>
+                <h3 class="plan__name">Plan Pro</h3>
+                <p class="plan__type">Web Avanzada / Catálogo</p>
+              </div>
+            </header>
+            <div class="plan__price">
+              <p><span class="plan__currency">S/</span> <span class="plan__amount">1,690</span></p>
+              <p class="plan__meta">Pago único · ~$450 USD</p>
+            </div>
+            <p class="plan__ideal">Negocios con amplio catálogo, reservas, múltiples áreas o integraciones.</p>
+            <div class="plan__spec"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg><div><span class="plan__label">Estructura</span><p>Hasta <strong>10 páginas</strong> + panel autoadministrable (CMS) para editar contenido.</p></div></div>
+            <div class="plan__spec"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg><div><span class="plan__label">Diseño UI/UX</span><p>Diseño exclusivo con micro-interacciones y optimización de conversión (CRO).</p></div></div>
+            <div class="plan__spec"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg><div><span class="plan__label">Conversión y contacto</span><p>Todo lo anterior + catálogo de productos/servicios o sistema de citas básico.</p></div></div>
+            <div class="plan__spec"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg><div><span class="plan__label">Velocidad y SEO</span><p>SSL + SEO avanzado + Google Analytics 4 + optimización Core Web Vitals.</p></div></div>
+            <div class="plan__spec"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg><div><span class="plan__label">Infraestructura</span><p><strong>Incluye Dominio (.com / .pe) + Hosting Cloud veloz por 1 año.</strong></p></div></div>
+            <p class="plan__delivery"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-clock"/></svg>Entrega en <strong>12 a 18 días hábiles</strong></p>
+            <div class="plan__action">
+              <a class="btn btn--outline btn--block" href="https://wa.me/51900000000" data-wa="Hola VITAX, quiero elegir el Plan Pro (Web Avanzada - S/ 1,690).">Elegir Plan Pro</a>
+            </div>
+          </article>
+        </div>
+
+        <p class="plans__note" data-reveal>
+          ¿Necesitas una tienda virtual completa (E-commerce con pasarela de pagos Culqi, Niubiz o MercadoPago) o un sistema web a medida?
+          <a class="link link--inline" href="https://wa.me/51900000000" data-wa="Hola VITAX, quiero cotizar un proyecto personalizado (e-commerce o sistema web a medida).">Cotiza tu proyecto personalizado aquí</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ POR QUÉ VITAX (banda clara) ============ -->
+    <section class="section band-light" id="por-que" aria-labelledby="porque-title">
+      <div class="container why">
+        <figure class="why__media" data-reveal>
+          <img src="images/imagen2.jpg" alt="Dos profesionales revisando un proyecto en una laptop" width="1280" height="853" loading="lazy">
+          <figcaption class="why__caption">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-pin"/></svg>
+            Ingenieros de sistemas · Bagua, Amazonas
+          </figcaption>
+        </figure>
+
+        <div class="why__content">
+          <div data-reveal>
+            <p class="eyebrow eyebrow--dark">¿Por qué elegir a Vitax?</p>
+            <h2 class="section__title" id="porque-title">Tecnología seria, trato cercano y cero sorpresas.</h2>
+          </div>
+
+          <div class="why__grid">
+            <article class="why__item" data-reveal style="--d:0">
+              <span class="why__icon"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span>
+              <h3>Ingeniería real, no plantillas genéricas</h3>
+              <p>Código limpio, escalable y seguro desarrollado por ingenieros de sistemas.</p>
+            </article>
+            <article class="why__item" data-reveal style="--d:1">
+              <span class="why__icon"><svg class="icon" aria-hidden="true"><use href="#i-file-check"/></svg></span>
+              <h3>Cero sorpresas</h3>
+              <p>Presupuestos cerrados, tiempos de entrega definidos y acceso a avances reales durante el desarrollo.</p>
+            </article>
+            <article class="why__item" data-reveal style="--d:2">
+              <span class="why__icon"><svg class="icon" aria-hidden="true"><use href="#i-headset"/></svg></span>
+              <h3>Soporte técnico directo</h3>
+              <p>Atención rápida y personalizada, sin intermediarios ni bots interminables.</p>
+            </article>
+            <article class="why__item" data-reveal style="--d:3">
+              <span class="why__icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>
+              <h3>Infraestructura lista para crecer</h3>
+              <p>Tus sistemas y páginas nacen preparados para más tráfico y nuevas funcionalidades.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section__head section__head--center" data-reveal>
+          <p class="eyebrow">Preguntas frecuentes</p>
+          <h2 class="section__title" id="faq-title">Todo claro antes de empezar.</h2>
+        </div>
+
+        <div class="faq" data-reveal>
+          <div class="faq__item">
+            <h3><button class="faq__trigger" type="button" id="faq-1-btn" aria-expanded="false" aria-controls="faq-1">¿Cómo funciona el proceso de pago para desarrollar mi web o sistema?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+            <div class="faq__panel" id="faq-1" role="region" aria-labelledby="faq-1-btn"><div class="faq__inner">
+              <p>Trabajamos con un esquema transparente: <strong>50% al iniciar</strong> el proyecto (tras aprobar el alcance y cronograma) y <strong>50% contra entrega</strong> final, una vez que hayas validado el funcionamiento en nuestro servidor de pruebas. Emitimos factura o boleta electrónica.</p>
+            </div></div>
+          </div>
+          <div class="faq__item">
+            <h3><button class="faq__trigger" type="button" id="faq-2-btn" aria-expanded="false" aria-controls="faq-2">¿Los planes web tienen pagos mensuales ocultos?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+            <div class="faq__panel" id="faq-2" role="region" aria-labelledby="faq-2-btn"><div class="faq__inner">
+              <p>No. El desarrollo de tu página web es un <strong>pago único</strong>. A partir del segundo año, solo cubres la renovación anual de tu dominio y hosting (si los contrataste con nosotros), sin comisiones ni mensualidades sorpresa.</p>
+            </div></div>
+          </div>
+          <div class="faq__item">
+            <h3><button class="faq__trigger" type="button" id="faq-3-btn" aria-expanded="false" aria-controls="faq-3">¿Puedo probar los sistemas antes de contratar o solicitar cambios?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+            <div class="faq__panel" id="faq-3" role="region" aria-labelledby="faq-3-btn"><div class="faq__inner">
+              <p>Sí. En nuestra sección de <a class="link link--inline" href="#demos">Demos en Vivo</a> puedes ingresar directamente a nuestros sistemas con credenciales de prueba. Si necesitas adaptar módulos específicos a las reglas de tu negocio, realizamos el desarrollo a medida.</p>
+            </div></div>
+          </div>
+          <div class="faq__item">
+            <h3><button class="faq__trigger" type="button" id="faq-4-btn" aria-expanded="false" aria-controls="faq-4">¿El código fuente y el dominio son de mi propiedad?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+            <div class="faq__panel" id="faq-4" role="region" aria-labelledby="faq-4-btn"><div class="faq__inner">
+              <p>Totalmente. En desarrollos de páginas web y software a medida, una vez liquidado el proyecto, te entregamos los accesos completos, credenciales de administración, dominio a tu nombre y el código fuente según lo acordado en el contrato.</p>
+            </div></div>
+          </div>
+          <div class="faq__item">
+            <h3><button class="faq__trigger" type="button" id="faq-5-btn" aria-expanded="false" aria-controls="faq-5">¿Qué incluye el soporte técnico después de entregar el proyecto?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+            <div class="faq__panel" id="faq-5" role="region" aria-labelledby="faq-5-btn"><div class="faq__inner">
+              <p>Todos nuestros desarrollos incluyen <strong>30 días de garantía y soporte técnico gratuito</strong> ante cualquier ajuste o incidencia, además de una sesión de capacitación virtual o presencial para tu equipo. También ofrecemos planes opcionales de mantenimiento continuo.</p>
+            </div></div>
+          </div>
+          <div class="faq__item">
+            <h3><button class="faq__trigger" type="button" id="faq-6-btn" aria-expanded="false" aria-controls="faq-6">¿Trabajan solo en Bagua/Amazonas o atienden a todo el Perú?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+            <div class="faq__panel" id="faq-6" role="region" aria-labelledby="faq-6-btn"><div class="faq__inner">
+              <p>Atendemos proyectos a nivel nacional e internacional mediante una metodología 100% digital con reuniones de avance semanales, y contamos con atención presencial directa en Bagua y la región Amazonas.</p>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA FINAL ============ -->
+    <section class="cta" id="contacto" aria-labelledby="cta-title">
+      <div class="cta__bg" aria-hidden="true">
+        <img src="images/imagen1.jpg" alt="" width="1280" height="853" loading="lazy">
+      </div>
+      <div class="container cta__inner" data-reveal>
+        <p class="eyebrow">Hablemos hoy</p>
+        <h2 class="cta__title" id="cta-title">¿Tienes una idea o necesitas sistematizar tu empresa hoy mismo?</h2>
+        <p class="cta__lead">Cuéntanos tu caso por WhatsApp y recibe una propuesta clara, con alcance, tiempos e inversión.</p>
+        <div class="cta__actions">
+          <a class="btn btn--primary btn--lg" href="https://wa.me/51900000000" data-wa="Hola VITAX, tengo una idea / necesito sistematizar mi empresa. ¿Podemos conversar?">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            Conversar por WhatsApp
+          </a>
+          <a class="btn btn--outline btn--lg" href="#demos">Ver demos primero</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="brand" href="#inicio" aria-label="VITAX — volver al inicio">
+            <svg class="icon brand__mark" aria-hidden="true"><use href="#i-logo"/></svg>
+            <span>VITAX</span>
+          </a>
+          <p class="footer__legal">GRUPO VITAX SERVICIOS TECNOLÓGICOS DEL PERÚ S.A.C.</p>
+          <p class="footer__text">Ingeniería de software, sistemas empresariales y soluciones digitales.</p>
+        </div>
+
+        <nav aria-labelledby="footer-nav-title">
+          <h2 class="footer__title" id="footer-nav-title">Navegación</h2>
+          <ul class="footer__list">
+            <li><a href="#demos">Demos en Vivo</a></li>
+            <li><a href="#servicios">Desarrollo a Medida</a></li>
+            <li><a href="#planes">Planes Web</a></li>
+            <li><a href="#faq">Preguntas Frecuentes</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 class="footer__title">Contacto</h2>
+          <!-- TODO: reemplazar correo y teléfono por los datos reales -->
+          <ul class="footer__list footer__contact">
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:contacto@vitax.pe">contacto@vitax.pe</a></li>
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-phone"/></svg><a href="https://wa.me/51900000000" data-wa="">+51 900 000 000</a></li>
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-pin"/></svg><span>Bagua, Amazonas — Cobertura en todo el Perú</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© <span id="year">2026</span> GRUPO VITAX S.A.C. Todos los derechos reservados.</p>
+        <p>Hecho en Perú con ingeniería real.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp flotante -->
+  <a class="fab" href="https://wa.me/51989967232" data-wa="Hola VITAX, quisiera más información." aria-label="Escríbenos por WhatsApp">
+    <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+  </a>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg>
+    <span></span>
+  </div>
+</body>
+</html>
