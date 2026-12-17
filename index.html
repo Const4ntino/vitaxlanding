@@ -22,6 +22,9 @@
 
   <script>document.documentElement.classList.add('js');</script>
   <script src="js/main.js" defer></script>
+  <meta name="libro-endpoint" content="">
+  <link rel="stylesheet" href="css/libro.css">
+  <script src="js/libro.js" defer></script>
 </head>
 <body>
 
@@ -764,12 +767,49 @@
         <h2 class="cta__title" id="cta-title">¿Tienes una idea o necesitas sistematizar tu empresa hoy mismo?</h2>
         <p class="cta__lead">Cuéntanos tu caso por WhatsApp y recibe una propuesta clara, con alcance, tiempos e inversión.</p>
         <div class="cta__actions">
-          <a class="btn btn--primary btn--lg" href="https://wa.me/51900000000" data-wa="Hola VITAX, tengo una idea / necesito sistematizar mi empresa. ¿Podemos conversar?">
+          <a class="btn btn--primary btn--lg" href="https://wa.me/51989967232" data-wa="Hola VITAX, tengo una idea / necesito sistematizar mi empresa. ¿Podemos conversar?">
             <svg class="icon icon--sm" aria-hidden="true"><use href="#i-whatsapp"/></svg>
             Conversar por WhatsApp
           </a>
           <a class="btn btn--outline btn--lg" href="#demos">Ver demos primero</a>
         </div>
+      </div>
+    </section>
+    <section class="libro" id="libro" aria-labelledby="libro-title">
+      <div class="container">
+        <h2 id="libro-title">Libro de Reclamaciones</h2>
+        <p>Registra tu reclamo o queja y recibe una copia de tu hoja por correo electrónico.</p>
+        <details id="libro-panel"><summary>Abrir hoja de reclamación</summary>
+          <p id="libro-sede"></p>
+          <form id="libro-form">
+            <fieldset><legend>1. Identificación del consumidor</legend>
+              <label>Nombre completo<input name="consumidor_nombre" autocomplete="name" maxlength="200" required></label>
+              <label>Domicilio<input name="consumidor_domicilio" autocomplete="street-address" maxlength="500" required></label>
+              <label>Tipo de documento<select name="consumidor_tipo_doc"><option>DNI</option><option>CE</option><option>PASAPORTE</option><option>RUC</option></select></label>
+              <label>Número de documento<input name="consumidor_num_doc" maxlength="24" required></label>
+              <label>Teléfono (opcional)<input name="consumidor_telefono" type="tel" autocomplete="tel" maxlength="30"></label>
+              <label>Correo para la constancia<input name="consumidor_email" type="email" autocomplete="email" maxlength="254" required></label>
+              <label><input name="es_menor_edad" type="checkbox"> El consumidor es menor de edad</label>
+              <label hidden id="libro-representante">Nombre del padre, madre o representante<input name="representante_nombre" maxlength="200"></label>
+            </fieldset>
+            <fieldset><legend>2. Bien contratado</legend>
+              <label>Tipo de bien<select name="tipo_bien"><option>PRODUCTO</option><option>SERVICIO</option></select></label>
+              <label>Monto reclamado en soles (si corresponde)<input name="monto_reclamado" type="number" min="0" step=".01" max="999999999999.99"></label>
+              <label>Descripción del bien<textarea name="descripcion_bien" maxlength="4000" required></textarea></label>
+            </fieldset>
+            <fieldset><legend>3. Detalle y pedido</legend>
+              <label>Tipo de registro<select name="tipo_registro"><option value="RECLAMO">Reclamo por el producto o servicio</option><option value="QUEJA">Queja por la atención u otro malestar ajeno al producto o servicio</option></select></label>
+              <label>¿Qué ocurrió?<textarea name="detalle_reclamacion" maxlength="8000" required></textarea></label>
+              <label>¿Qué solicitas?<textarea name="pedido_consumidor" maxlength="4000" required></textarea></label>
+            </fieldset>
+            <p>El plazo máximo de respuesta es de 15 días hábiles improrrogables. Puedes acudir directamente a Indecopi o a otras vías de solución de controversias.</p>
+            <p><a id="libro-politica" target="_blank" rel="noopener">Consultar la política de privacidad del libro</a></p>
+            <label><input type="checkbox" name="acepto_politica_privacidad" required> He leído y acepto la política de privacidad.</label>
+            <label><input type="checkbox" name="conformidad_hoja" required> Confirmo que los datos y el pedido reflejan mi reclamación.</label>
+            <button class="btn btn--primary" type="submit" disabled>Registrar hoja</button>
+          </form>
+          <p id="libro-estado" role="status"></p><a id="libro-pdf" hidden>Descargar hoja para imprimir</a>
+        </details>
       </div>
     </section>
   </main>
@@ -793,7 +833,7 @@
             <li><a href="#demos">Demos en Vivo</a></li>
             <li><a href="#servicios">Desarrollo a Medida</a></li>
             <li><a href="#planes">Planes Web</a></li>
-            <li><a href="#faq">Preguntas Frecuentes</a></li>
+            <li><a href="#faq">Preguntas Frecuentes</a></li><li><a href="#libro">Libro de Reclamaciones</a></li>
           </ul>
         </nav>
 
@@ -801,8 +841,8 @@
           <h2 class="footer__title">Contacto</h2>
           <!-- TODO: reemplazar correo y teléfono por los datos reales -->
           <ul class="footer__list footer__contact">
-            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:contacto@vitax.pe">contacto@vitax.pe</a></li>
-            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-phone"/></svg><a href="https://wa.me/51900000000" data-wa="">+51 900 000 000</a></li>
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:contacto@vitax.pe">vitaxsoluciones@gmail.com</a></li>
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-phone"/></svg><a href="https://wa.me/51989967232" data-wa="">+51 989967232</a></li>
             <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-pin"/></svg><span>Bagua, Amazonas — Cobertura en todo el Perú</span></li>
           </ul>
         </div>

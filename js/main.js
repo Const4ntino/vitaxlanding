@@ -8,7 +8,7 @@
      TODO: reemplazar por el número real de WhatsApp Business
      (código de país + número, sin "+" ni espacios). */
   const CONFIG = {
-    whatsappNumber: '51900000000',
+    whatsappNumber: '51989967232',
   };
 
   const $ = (sel, ctx = document) => ctx.querySelector(sel);

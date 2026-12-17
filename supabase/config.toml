@@ -1,0 +1,2 @@
+[functions.libro]
+verify_jwt = false

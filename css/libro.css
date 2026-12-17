@@ -1,0 +1,13 @@
+.libro { background:var(--color-bone);color:var(--color-obsidian);padding:var(--spacing-64) 0 }
+.libro h2 {font-size:clamp(1.75rem,4vw,2.6rem)}
+.libro p,.libro details,.libro button {margin-block:1rem}
+.libro summary,.libro a {cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.libro form {max-width:52rem}
+.libro fieldset {min-width:0;border:1px solid var(--color-silver);padding:1rem;margin:1.25rem 0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))}
+.libro legend {font-weight:600;padding-inline:.4rem}
+.libro label {display:block;margin-block:.4rem}
+.libro input:not([type=checkbox]),.libro select,.libro textarea {display:block;width:100%;font:inherit;background:white;color:var(--color-obsidian);border:1px solid var(--color-mid-gray);border-radius:var(--radius-inputs);padding:.6rem;margin-top:.3rem}
+.libro textarea {resize:vertical;min-height:6rem}
+.libro [hidden] {display:none}
+.libro button:active {transform:scale(.98)}
+@media(prefers-reduced-motion:no-preference){.libro button {transition:transform 140ms ease-out}}
