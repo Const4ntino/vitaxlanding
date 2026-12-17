@@ -772,6 +772,42 @@
         </div>
       </div>
     </section>
+
+    <!-- ============ FORMULARIO DE CONTACTO ============ -->
+    <section class="section" id="formulario-contacto" aria-labelledby="contact-form-title">
+      <div class="container contact__layout">
+        <header class="contact__intro">
+          <h2 class="section__title" id="contact-form-title">Contáctanos</h2>
+          <p class="section__lead">Cuéntanos qué necesitas para tu web o sistema.</p>
+        </header>
+
+        <form class="contact-form" aria-labelledby="contact-form-title" aria-describedby="contact-form-status">
+          <div class="contact-form__row">
+            <div class="contact-form__field">
+              <label for="contact-name">Nombre</label>
+              <input id="contact-name" name="nombre" type="text" autocomplete="name">
+            </div>
+            <div class="contact-form__field">
+              <label for="contact-email">Correo electrónico</label>
+              <input id="contact-email" name="correo" type="email" autocomplete="email">
+            </div>
+          </div>
+
+          <div class="contact-form__field">
+            <label for="contact-message">Mensaje</label>
+            <textarea id="contact-message" name="mensaje" rows="5"></textarea>
+          </div>
+
+          <div class="contact-form__actions">
+            <button class="btn btn--primary btn--lg" type="submit" disabled>
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-mail"/></svg>
+              Enviar mensaje
+            </button>
+            <p id="contact-form-status">Envío aún no disponible.</p>
+          </div>
+        </form>
+      </div>
+    </section>
   </main>
 
   <!-- ============ FOOTER ============ -->
