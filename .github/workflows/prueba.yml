@@ -26,11 +26,19 @@ jobs:
         run: |
           IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}"
 
+          echo "Actor: $GITHUB_ACTOR"
+          echo "Repository: $GITHUB_REPOSITORY"
+          echo "Image: $IMAGE"
+
           docker build \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
             -f nginx/Dockerfile \
             -t "$IMAGE:latest" \
             -t "$IMAGE:$GITHUB_SHA" \
             .
 
-          docker push "$IMAGE:latest"
-          docker push "$IMAGE:$GITHUB_SHA"
+          echo "Publishing latest..."
+          docker --debug push "$IMAGE:latest"
+
+          echo "Publishing commit version..."
+          docker --debug push "$IMAGE:$GITHUB_SHA"
