@@ -1,13 +1,403 @@
-.libro { background:var(--color-bone);color:var(--color-obsidian);padding:var(--spacing-64) 0 }
-.libro h2 {font-size:clamp(1.75rem,4vw,2.6rem)}
-.libro p,.libro details,.libro button {margin-block:1rem}
-.libro summary,.libro a {cursor:pointer;text-decoration:underline;text-underline-offset:4px}
-.libro form {max-width:52rem}
-.libro fieldset {min-width:0;border:1px solid var(--color-silver);padding:1rem;margin:1.25rem 0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))}
-.libro legend {font-weight:600;padding-inline:.4rem}
-.libro label {display:block;margin-block:.4rem}
-.libro input:not([type=checkbox]),.libro select,.libro textarea {display:block;width:100%;font:inherit;background:white;color:var(--color-obsidian);border:1px solid var(--color-mid-gray);border-radius:var(--radius-inputs);padding:.6rem;margin-top:.3rem}
-.libro textarea {resize:vertical;min-height:6rem}
-.libro [hidden] {display:none}
-.libro button:active {transform:scale(.98)}
-@media(prefers-reduced-motion:no-preference){.libro button {transition:transform 140ms ease-out}}
+html:has(.libro-page) { scrollbar-gutter: stable both-edges; }
+html:has(#libro-politica-v1:modal) { overflow: hidden; }
+
+.libro-page__container {
+  max-width: calc(52rem + var(--gutter) * 2);
+}
+
+.libro-page__header {
+  padding-block: var(--spacing-12);
+  border-bottom: 1px solid var(--color-graphite);
+}
+
+.libro-page__header a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-height: 44px;
+  font-size: var(--text-body-sm);
+}
+
+.libro {
+  --libro-border: #e1e2e6;
+  --libro-radius: 1rem;
+  min-height: 100vh;
+  padding: clamp(2rem, 6vw, 4rem) 0;
+  background: #f7f7f8;
+  color: var(--color-obsidian);
+  color-scheme: light;
+}
+
+.libro h1 {
+  font-size: clamp(1.75rem, 5vw, 2.6rem);
+  line-height: 1.14;
+  letter-spacing: -.025em;
+}
+
+.libro p { margin-block: var(--spacing-12); }
+.libro-page:has(#libro-form[hidden]) .libro-indice { display: none; }
+.libro a { text-decoration: underline; text-underline-offset: 4px; }
+.libro #libro-sede,
+.libro #libro-conexion { color: #484950; font-size: var(--text-body-sm); }
+
+.libro form { margin-top: var(--spacing-24); }
+
+.libro fieldset,
+.libro-envio {
+  margin: 0 0 var(--spacing-16);
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--libro-border);
+  border-radius: var(--libro-radius);
+  background: var(--color-white);
+}
+
+.libro fieldset { min-width: 0; }
+
+.libro-fields {
+  clear: both;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--spacing-16);
+}
+
+.libro legend {
+  float: left;
+  width: 100%;
+  margin-bottom: var(--spacing-16);
+  padding: 0;
+  font-weight: var(--font-weight-semibold);
+}
+
+.libro label {
+  display: block;
+  min-width: 0;
+  font-size: var(--text-body-sm);
+}
+
+.libro fieldset .libro-field--wide { grid-column: 1 / -1; }
+
+.libro input:not([type=checkbox], [type=radio]),
+.libro select,
+.libro textarea {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: var(--spacing-4);
+  padding: var(--spacing-8) var(--spacing-12);
+  border: 1px solid #8b8d94;
+  border-radius: .625rem;
+  background: var(--color-white);
+  color: var(--color-obsidian);
+  font: 400 1rem/1.4 var(--font-sans);
+}
+
+.libro textarea { min-height: 5.5rem; resize: vertical; }
+
+.libro-envio > p {
+  margin: 0;
+  color: #484950;
+  font-size: var(--text-body-sm);
+}
+
+.libro .libro-check {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: var(--spacing-8);
+  padding-block: var(--spacing-8);
+}
+
+.libro-check input {
+  width: 1rem;
+  height: 1rem;
+  margin: .15rem 0 0;
+  accent-color: var(--color-obsidian);
+}
+
+.libro button[type="submit"] {
+  min-height: 44px;
+  margin-top: var(--spacing-12);
+  border-radius: .625rem;
+  background: var(--color-obsidian);
+  color: var(--color-white);
+}
+
+.libro button:disabled { opacity: .55; cursor: not-allowed; }
+
+.libro-text-button {
+  min-height: 44px;
+  font-size: var(--text-body-sm);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+#libro-politica-v1 {
+  position: fixed;
+  inset: 0;
+  width: clamp(23rem, 33.333vw, 42rem);
+  max-width: calc(100% - 2rem);
+  height: fit-content;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--libro-border);
+  border-radius: 1.25rem;
+  background: #fff;
+  color: #000;
+  box-shadow: 0 16px 48px rgb(18 18 18 / 16%);
+}
+
+#libro-politica-v1::backdrop { background: rgb(18 18 18 / 28%); }
+
+@media (max-width: 48rem) {
+  #libro-politica-v1 { width: min(27rem, calc(100% - 2rem)); }
+}
+
+.libro-politica__panel {
+  display: flex;
+  flex-direction: column;
+  max-height: min(29rem, 66dvh);
+}
+
+.libro-politica__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+  padding: .75rem var(--spacing-8) .75rem var(--spacing-20);
+  border-bottom: 1px solid var(--libro-border);
+}
+
+.libro-politica__header h2 { font-size: 1.2rem; line-height: 1.35; letter-spacing: -.025em; }
+
+.libro-politica__close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: #f4f4f5;
+  border-radius: 50%;
+}
+
+.libro-politica__close:focus-visible { outline-offset: -3px; }
+
+.libro-politica__content {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--spacing-16) var(--spacing-20) var(--spacing-20);
+  font-size: .8125rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.libro-politica__content:focus-visible { outline-offset: -3px; }
+.libro-politica__content h2 { margin-top: var(--spacing-16); }
+.libro-politica__content p { margin: var(--spacing-4) 0 0; }
+.libro-politica__content > :first-child { margin-top: 0; }
+
+@media (hover: hover) and (pointer: fine) {
+  .libro-page__header a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .libro button[type="submit"]:enabled:hover { background: var(--color-graphite); }
+  .libro-politica__close:hover { background: var(--color-bone); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .libro button:enabled:active { transform: scale(.97); }
+
+  .libro .libro-text-button,
+  .libro .libro-politica__close {
+    transition: transform 120ms var(--ease);
+  }
+
+  #libro-politica-v1[data-animate]:open {
+    transition: opacity 200ms var(--ease), transform 200ms var(--ease);
+  }
+
+  #libro-politica-v1[data-animate]:open::backdrop {
+    transition: background-color 200ms var(--ease);
+  }
+
+  @starting-style {
+    #libro-politica-v1[data-animate]:open { opacity: 0; transform: scale(.97); }
+    #libro-politica-v1[data-animate]:open::backdrop { background-color: transparent; }
+  }
+}
+/* La hoja y su índice comparten una columna en pantallas pequeñas. */
+.libro-intro > p:empty, .libro-hoja > p:empty { display: none; }
+.libro-intro > h1 { max-width: 18ch; text-wrap: balance; }
+.libro-intro > h1 + p { max-width: 46ch; color: #484950; }
+.libro-intro { margin-bottom: 1.5rem; }
+
+.libro-faq { margin-top: var(--spacing-24); }
+
+.libro-faq h2 {
+  margin-bottom: var(--spacing-8);
+  font-size: 1rem;
+  font-weight: var(--font-weight-semibold);
+}
+
+.libro-faq__lista {
+  border: 1px solid var(--libro-border);
+  border-radius: var(--libro-radius);
+  background: var(--color-white);
+}
+
+.libro-faq details + details { border-top: 1px solid var(--libro-border); }
+
+.libro-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  min-height: 44px;
+  padding: var(--spacing-12) var(--spacing-16);
+  cursor: pointer;
+  list-style: none;
+  font-size: var(--text-body-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.libro-faq summary::-webkit-details-marker { display: none; }
+.libro-faq summary:focus-visible { outline-offset: -3px; }
+.libro-faq summary::after {
+  content: "";
+  flex: none;
+  width: .45rem;
+  height: .45rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-.12rem) rotate(45deg);
+}
+
+.libro-faq details[open] summary::after { transform: translateY(.12rem) rotate(225deg); }
+
+.libro-faq details p {
+  margin: 0;
+  padding: 0 var(--spacing-16) var(--spacing-16);
+  color: #484950;
+  font-size: var(--text-body-sm);
+  line-height: 1.55;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .libro-faq summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+}
+
+.libro-indice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .75rem;
+  margin-bottom: 1rem;
+}
+.libro-indice a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .25rem .5rem;
+  border-radius: .5rem;
+  color: #383a40;
+  font-size: .875rem;
+  text-decoration-color: #a7a9af;
+}
+.libro-hoja { min-width: 0; }
+.libro-hoja form { margin-top: 0; }
+.libro-hoja fieldset, .libro-envio {
+  box-shadow: 0 2px 8px rgb(20 23 30 / 4%);
+  scroll-margin-top: 1rem;
+}
+.libro-hoja legend { padding-bottom: .75rem; border-bottom: 1px solid #ededee; }
+.libro-hoja :is(input:not([type=checkbox], [type=radio]),select,textarea):focus-visible {
+  outline: 2px solid #42649a;
+  outline-offset: 2px;
+}
+@media (min-width: 66rem) {
+  .libro-page__container { max-width: 72rem; }
+  .libro > .libro-page__container {
+    display: grid;
+    grid-template-columns: minmax(15rem, 1fr) minmax(0, 2fr);
+    grid-template-rows: auto 1fr;
+    gap: 1rem 3rem;
+    align-items: start;
+  }
+  .libro-intro { margin: 0; }
+  .libro-indice {
+    position: sticky;
+    top: 1.5rem;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-left: .5rem;
+    border-left: 2px solid #ced2da;
+  }
+  .libro-hoja { grid-column: 2; grid-row: 1 / 3; }
+}
+.libro-politica__contexto { display: block; font-size: .75rem; margin-bottom: .15rem; }
+.libro-politica__content h2 {
+  padding-top: .875rem;
+  border-top: 1px solid #e9e9eb;
+  font-size: .875rem;
+}
+.libro-politica-pagina { max-width: 50rem; }
+.libro-politica-documento {
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid var(--libro-border);
+  border-radius: var(--libro-radius);
+  background: #fff;
+  color: #000;
+}
+.libro-politica-documento__ambito { color: #484950; }
+.libro-politica-documento h2 {
+  margin-top: var(--spacing-24);
+  padding-top: var(--spacing-16);
+  border-top: 1px solid var(--libro-border);
+  font-size: 1rem;
+}
+@media (hover: hover) and (pointer: fine) {
+  .libro-indice a:hover { background: #e9ebef; text-decoration-color: currentColor; }
+}
+.libro-hoja .libro-tipo {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+.libro-hoja .libro-tipo legend {
+  margin-bottom: var(--spacing-8);
+  padding: 0;
+  border: 0;
+  font-size: var(--text-body-sm);
+}
+.libro-tipo__opciones {
+  clear: both;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--spacing-8);
+}
+.libro-tipo__opciones label {
+  display: flex;
+  gap: var(--spacing-8);
+  padding: var(--spacing-12);
+  border: 1px solid var(--libro-border);
+  border-radius: .625rem;
+  cursor: pointer;
+}
+.libro-tipo__opciones label:has(input:checked) {
+  border-color: #42649a;
+  background: #f1f5fb;
+}
+.libro-tipo__opciones input {
+  flex: none;
+  margin: .15rem 0 0;
+  width: 1rem;
+  height: 1rem;
+  accent-color: #42649a;
+}
+.libro-tipo__opciones small {
+  display: block;
+  margin-top: var(--spacing-4);
+  color: #484950;
+  font-size: .8125rem;
+}

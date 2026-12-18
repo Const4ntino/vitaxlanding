@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121212">
+  <title>Libro de Reclamaciones | VITAX</title>
+  <meta name="libro-endpoint" content="https://wxndcnxetbhqeivolzab.supabase.co/functions/v1/libro">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23ffffff'/%3E%3Cpath d='M9 10l7 13 7-13' fill='none' stroke='%23121212' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/libro.css">
+  <script src="js/libro.js" defer></script>
+</head>
+<body class="libro-page">
+  <header class="libro-page__header">
+    <div class="container libro-page__container">
+      <a href="index.html"><span aria-hidden="true">←</span> Volver a VITAX</a>
+    </div>
+  </header>
+  <main class="libro" aria-labelledby="libro-title">
+    <div class="container libro-page__container">
+      <header class="libro-intro">
+        <h1 id="libro-title">Libro de Reclamaciones</h1>
+        <p>Registra tu reclamo o queja y recibe una copia de tu hoja por correo electrónico.</p>
+        <p id="libro-sede" hidden></p>
+        <p id="libro-conexion" role="status"></p>
+        <button class="libro-text-button" id="libro-reintentar" type="button" hidden>Reintentar conexión</button>
+        <section class="libro-faq" aria-labelledby="libro-faq-titulo">
+          <h2 id="libro-faq-titulo">Preguntas frecuentes</h2>
+          <div class="libro-faq__lista">
+            <details name="libro-faq">
+              <summary>¿Qué es el Libro de Reclamaciones?</summary>
+              <p>Es el documento, físico o virtual, donde puedes registrar una queja o un reclamo de consumo para que el proveedor lo atienda directamente.</p>
+            </details>
+            <details name="libro-faq">
+              <summary>¿Qué es una queja?</summary>
+              <p>Es una muestra de malestar por la atención al público o por un asunto ajeno al producto o servicio. Por ejemplo, si el personal te atendió de forma descortés.</p>
+            </details>
+            <details name="libro-faq">
+              <summary>¿Qué es un reclamo?</summary>
+              <p>Es una disconformidad relacionada con el producto o servicio. Por ejemplo, si recibiste un producto defectuoso o si el servicio se prestó en condiciones distintas a las acordadas.</p>
+            </details>
+            <details name="libro-faq">
+              <summary>¿Cómo accedo al Libro de Reclamaciones?</summary>
+              <p>Desde el enlace «Libro de Reclamaciones» al pie de la página principal de VITAX. Ya estás en el libro virtual. Ve al <a href="#consumidor">formulario de registro</a>, elige «Queja» o «Reclamo» y describe lo ocurrido.</p>
+            </details>
+            <details name="libro-faq">
+              <summary>¿Qué debemos tener en cuenta luego de utilizar el libro?</summary>
+              <p>Guarda la constancia y el número de registro para hacer seguimiento. El proveedor debe responder en un máximo de <strong>15 días hábiles improrrogables</strong> y la atención es gratuita. Si no recibes respuesta o no se resuelve el problema, puedes <a href="https://www.gob.pe/532-presentar-quejas-y-o-reclamos-">acudir a Indecopi</a> con tu constancia.</p>
+            </details>
+          </div>
+        </section>
+      </header>
+      <nav class="libro-indice" aria-label="Secciones de la hoja">
+        <a href="#consumidor">Datos del consumidor</a>
+        <a href="#bien">Bien contratado</a>
+        <a href="#pedido">Detalle y pedido</a>
+        <a href="#presentacion">Revisión y envío</a>
+      </nav>
+      <div class="libro-hoja">
+        <form id="libro-form">
+          <fieldset id="consumidor">
+            <legend>1. Identificación del consumidor</legend>
+            <div class="libro-fields">
+              <label>Nombre completo<input name="consumidor_nombre" autocomplete="name" maxlength="200" required></label>
+              <label>Domicilio<input name="consumidor_domicilio" autocomplete="street-address" maxlength="500" required></label>
+              <label>Tipo de documento<select name="consumidor_tipo_doc"><option>DNI</option><option>CE</option><option>PASAPORTE</option><option>RUC</option></select></label>
+              <label>Número de documento<input name="consumidor_num_doc" maxlength="24" required></label>
+              <label>Teléfono (opcional)<input name="consumidor_telefono" type="tel" autocomplete="tel" maxlength="30"></label>
+              <label>Correo para la constancia<input name="consumidor_email" type="email" autocomplete="email" maxlength="254" required></label>
+              <label><input name="es_menor_edad" type="checkbox"> El consumidor es menor de edad</label>
+              <label hidden id="libro-representante">Nombre del padre, madre o representante<input name="representante_nombre" maxlength="200"></label>
+            </div>
+          </fieldset>
+          <fieldset id="bien">
+            <legend>2. Bien contratado</legend>
+            <div class="libro-fields">
+              <label>Tipo de bien<select name="tipo_bien"><option>PRODUCTO</option><option>SERVICIO</option></select></label>
+              <label>Monto reclamado en soles (si corresponde)<input name="monto_reclamado" type="number" min="0" step=".01" max="999999999999.99"></label>
+              <label class="libro-field--wide">Descripción del bien<textarea name="descripcion_bien" maxlength="4000" required></textarea></label>
+            </div>
+          </fieldset>
+          <fieldset id="pedido">
+            <legend>3. Detalle y pedido</legend>
+            <div class="libro-fields">
+              <fieldset class="libro-tipo libro-field--wide">
+                <legend>¿Qué deseas registrar?</legend>
+                <div class="libro-tipo__opciones">
+                  <label>
+                    <input type="radio" name="tipo_registro" value="QUEJA" required>
+                    <span><strong>Queja</strong><small>Por la atención recibida u otro malestar ajeno al producto o servicio.</small></span>
+                  </label>
+                  <label>
+                    <input type="radio" name="tipo_registro" value="RECLAMO" required>
+                    <span><strong>Reclamo</strong><small>Por un problema con el producto o servicio.</small></span>
+                  </label>
+                </div>
+              </fieldset>
+              <label class="libro-field--wide">¿Qué ocurrió?<textarea name="detalle_reclamacion" maxlength="8000" required></textarea></label>
+              <label class="libro-field--wide">¿Qué solicitas?<textarea name="pedido_consumidor" maxlength="4000" required></textarea></label>
+            </div>
+          </fieldset>
+          <div class="libro-envio" id="presentacion">
+            <p>El plazo máximo de respuesta es de 15 días hábiles improrrogables. Puedes acudir directamente a Indecopi o a otras vías de solución de controversias.</p>
+            <button class="libro-text-button" type="button" id="libro-politica-abrir" aria-haspopup="dialog" aria-controls="libro-politica-v1">Consultar la política de privacidad</button>
+            <label class="libro-check"><input type="checkbox" name="acepto_politica_privacidad" required> He leído y acepto la política de privacidad.</label>
+            <label class="libro-check"><input type="checkbox" name="conformidad_hoja" required> Confirmo que los datos y el pedido reflejan mi reclamación.</label>
+            <div id="libro-verificacion"></div>
+            <button class="btn btn--primary" type="submit" disabled>Registrar hoja</button>
+          </div>
+        </form>
+        <p id="libro-estado" role="status"></p>
+        <a id="libro-pdf" hidden>Descargar hoja para imprimir</a>
+      </div>
+      <dialog id="libro-politica-v1" aria-labelledby="libro-politica-titulo" closedby="any">
+        <div class="libro-politica__panel">
+          <div class="libro-politica__header">
+            <div><span class="libro-politica__contexto">Libro de Reclamaciones</span><h2 id="libro-politica-titulo">Política de privacidad</h2></div>
+            <button class="libro-politica__close" type="button" id="libro-politica-cerrar" aria-label="Cerrar política de privacidad" autofocus>
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+            </button>
+          </div>
+          <div class="libro-politica__content" tabindex="0" role="region" aria-label="Texto de la política de privacidad">
+            <p><a id="libro-politica-enlace" href="privacidad/libro-de-reclamaciones/v1/">Leer la política de privacidad</a></p>
+          </div>
+        </div>
+      </dialog>
+    </div>
+  </main>
+</body>
+</html>
