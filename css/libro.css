@@ -1,3 +1,16 @@
+.libro-page {
+  --color-obsidian: #0A0A0A;
+  --color-graphite: color-mix(in srgb, var(--color-silver) 18%, var(--color-obsidian));
+  --color-mid-gray: color-mix(in srgb, var(--color-silver) 48%, var(--color-obsidian));
+  --color-fog: color-mix(in srgb, var(--color-silver) 76%, var(--color-obsidian));
+  --color-silver: #CDD3D5;
+  --color-bone: color-mix(in srgb, var(--color-white) 75%, var(--color-silver));
+  --color-white: #FFFFFF;
+  --color-signal-blue: var(--color-obsidian);
+}
+
+.libro-page__logo { width: 124px; height: 40px; object-fit: cover; border-radius: var(--radius-md); }
+
 html:has(.libro-page) { scrollbar-gutter: stable both-edges; }
 html:has(#libro-politica-v1:modal) { overflow: hidden; }
 
@@ -19,11 +32,11 @@ html:has(#libro-politica-v1:modal) { overflow: hidden; }
 }
 
 .libro {
-  --libro-border: #e1e2e6;
+  --libro-border: var(--color-silver);
   --libro-radius: 1rem;
   min-height: 100vh;
   padding: clamp(2rem, 6vw, 4rem) 0;
-  background: #f7f7f8;
+  background: var(--color-bone);
   color: var(--color-obsidian);
   color-scheme: light;
 }
@@ -38,7 +51,7 @@ html:has(#libro-politica-v1:modal) { overflow: hidden; }
 .libro-page:has(#libro-form[hidden]) .libro-indice { display: none; }
 .libro a { text-decoration: underline; text-underline-offset: 4px; }
 .libro #libro-sede,
-.libro #libro-conexion { color: #484950; font-size: var(--text-body-sm); }
+.libro #libro-conexion { color: var(--color-graphite); font-size: var(--text-body-sm); }
 
 .libro form { margin-top: var(--spacing-24); }
 
@@ -84,7 +97,7 @@ html:has(#libro-politica-v1:modal) { overflow: hidden; }
   min-height: 44px;
   margin-top: var(--spacing-4);
   padding: var(--spacing-8) var(--spacing-12);
-  border: 1px solid #8b8d94;
+  border: 1px solid var(--color-mid-gray);
   border-radius: .625rem;
   background: var(--color-white);
   color: var(--color-obsidian);
@@ -95,7 +108,7 @@ html:has(#libro-politica-v1:modal) { overflow: hidden; }
 
 .libro-envio > p {
   margin: 0;
-  color: #484950;
+  color: var(--color-graphite);
   font-size: var(--text-body-sm);
 }
 
@@ -144,12 +157,12 @@ html:has(#libro-politica-v1:modal) { overflow: hidden; }
   overflow: hidden;
   border: 1px solid var(--libro-border);
   border-radius: 1.25rem;
-  background: #fff;
-  color: #000;
-  box-shadow: 0 16px 48px rgb(18 18 18 / 16%);
+  background: var(--color-white);
+  color: var(--color-obsidian);
+  box-shadow: 0 16px 48px rgb(10 10 10 / 16%);
 }
 
-#libro-politica-v1::backdrop { background: rgb(18 18 18 / 28%); }
+#libro-politica-v1::backdrop { background: rgb(10 10 10 / 28%); }
 
 @media (max-width: 48rem) {
   #libro-politica-v1 { width: min(27rem, calc(100% - 2rem)); }
@@ -178,7 +191,7 @@ html:has(#libro-politica-v1:modal) { overflow: hidden; }
   place-items: center;
   width: 44px;
   height: 44px;
-  background: #f4f4f5;
+  background: var(--color-bone);
   border-radius: 50%;
 }
 
@@ -229,7 +242,7 @@ html:has(#libro-politica-v1:modal) { overflow: hidden; }
 /* La hoja y su índice comparten una columna en pantallas pequeñas. */
 .libro-intro > p:empty, .libro-hoja > p:empty { display: none; }
 .libro-intro > h1 { max-width: 18ch; text-wrap: balance; }
-.libro-intro > h1 + p { max-width: 46ch; color: #484950; }
+.libro-intro > h1 + p { max-width: 46ch; color: var(--color-graphite); }
 .libro-intro { margin-bottom: 1.5rem; }
 
 .libro-faq { margin-top: var(--spacing-24); }
@@ -273,12 +286,13 @@ html:has(#libro-politica-v1:modal) { overflow: hidden; }
   transform: translateY(-.12rem) rotate(45deg);
 }
 
+.libro-faq details[open] summary { background: var(--color-silver); }
 .libro-faq details[open] summary::after { transform: translateY(.12rem) rotate(225deg); }
 
 .libro-faq details p {
   margin: 0;
   padding: 0 var(--spacing-16) var(--spacing-16);
-  color: #484950;
+  color: var(--color-graphite);
   font-size: var(--text-body-sm);
   line-height: 1.55;
 }
@@ -299,19 +313,19 @@ html:has(#libro-politica-v1:modal) { overflow: hidden; }
   min-height: 44px;
   padding: .25rem .5rem;
   border-radius: .5rem;
-  color: #383a40;
+  color: var(--color-graphite);
   font-size: .875rem;
-  text-decoration-color: #a7a9af;
+  text-decoration-color: var(--color-mid-gray);
 }
 .libro-hoja { min-width: 0; }
 .libro-hoja form { margin-top: 0; }
 .libro-hoja fieldset, .libro-envio {
-  box-shadow: 0 2px 8px rgb(20 23 30 / 4%);
+  box-shadow: 0 2px 8px rgb(10 10 10 / 4%);
   scroll-margin-top: 1rem;
 }
-.libro-hoja legend { padding-bottom: .75rem; border-bottom: 1px solid #ededee; }
+.libro-hoja legend { padding-bottom: .75rem; border-bottom: 1px solid var(--color-silver); }
 .libro-hoja :is(input:not([type=checkbox], [type=radio]),select,textarea):focus-visible {
-  outline: 2px solid #42649a;
+  outline: 2px solid var(--color-obsidian);
   outline-offset: 2px;
 }
 @media (min-width: 66rem) {
@@ -330,14 +344,14 @@ html:has(#libro-politica-v1:modal) { overflow: hidden; }
     flex-direction: column;
     align-items: flex-start;
     padding-left: .5rem;
-    border-left: 2px solid #ced2da;
+    border-left: 2px solid var(--color-silver);
   }
   .libro-hoja { grid-column: 2; grid-row: 1 / 3; }
 }
 .libro-politica__contexto { display: block; font-size: .75rem; margin-bottom: .15rem; }
 .libro-politica__content h2 {
   padding-top: .875rem;
-  border-top: 1px solid #e9e9eb;
+  border-top: 1px solid var(--color-silver);
   font-size: .875rem;
 }
 .libro-politica-pagina { max-width: 50rem; }
@@ -345,10 +359,10 @@ html:has(#libro-politica-v1:modal) { overflow: hidden; }
   padding: clamp(1.25rem, 4vw, 2.5rem);
   border: 1px solid var(--libro-border);
   border-radius: var(--libro-radius);
-  background: #fff;
-  color: #000;
+  background: var(--color-white);
+  color: var(--color-obsidian);
 }
-.libro-politica-documento__ambito { color: #484950; }
+.libro-politica-documento__ambito { color: var(--color-graphite); }
 .libro-politica-documento h2 {
   margin-top: var(--spacing-24);
   padding-top: var(--spacing-16);
@@ -356,7 +370,7 @@ html:has(#libro-politica-v1:modal) { overflow: hidden; }
   font-size: 1rem;
 }
 @media (hover: hover) and (pointer: fine) {
-  .libro-indice a:hover { background: #e9ebef; text-decoration-color: currentColor; }
+  .libro-indice a:hover { background: var(--color-silver); text-decoration-color: currentColor; }
 }
 .libro-hoja .libro-tipo {
   margin: 0;
@@ -385,19 +399,19 @@ html:has(#libro-politica-v1:modal) { overflow: hidden; }
   cursor: pointer;
 }
 .libro-tipo__opciones label:has(input:checked) {
-  border-color: #42649a;
-  background: #f1f5fb;
+  border-color: var(--color-obsidian);
+  background: var(--color-bone);
 }
 .libro-tipo__opciones input {
   flex: none;
   margin: .15rem 0 0;
   width: 1rem;
   height: 1rem;
-  accent-color: #42649a;
+  accent-color: var(--color-obsidian);
 }
 .libro-tipo__opciones small {
   display: block;
   margin-top: var(--spacing-4);
-  color: #484950;
+  color: var(--color-graphite);
   font-size: .8125rem;
 }

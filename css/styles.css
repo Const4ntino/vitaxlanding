@@ -211,7 +211,13 @@ strong { font-weight: var(--font-weight-semibold); }
   font-weight: var(--font-weight-bold);
   letter-spacing: .16em;
 }
-.brand__mark { width: 28px; height: 28px; color: var(--color-white); }
+.brand__logo {
+  width: min(var(--brand-logo-width, 132px), 45vw);
+  height: calc(var(--nav-height) - 8px);
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+.footer .brand__logo { height: 52px; }
 
 .nav__links { display: flex; gap: var(--spacing-32); }
 .nav__links a {
