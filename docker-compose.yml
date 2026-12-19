@@ -2,9 +2,7 @@ name: vitax-landing
 
 services:
   nginx:
-    build:
-      context: .
-      dockerfile: nginx/Dockerfile
+    image: ghcr.io/const4ntino/vitaxlanding:latest
     restart: unless-stopped
     ports:
       - "127.0.0.1:8085:80"
